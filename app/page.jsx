@@ -7,6 +7,7 @@ import Gallery from '../components/Gallery';
 import Footer from '../components/Footer';
 import Reveal from '../components/Reveal';
 import Pager from '../components/Pager';
+import Lightbox from '../components/Lightbox';
 
 export default function Page() {
   return (
@@ -22,6 +23,7 @@ export default function Page() {
       <Footer />
       <Reveal />
       <Pager />
+      <Lightbox />
     </>
   );
 }
