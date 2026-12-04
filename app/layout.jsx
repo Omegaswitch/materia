@@ -1,6 +1,7 @@
 import { IM_Fell_English } from 'next/font/google';
 import { site, origin } from '../content';
 import './globals.css';
+import NoPageZoom from '../components/NoPageZoom';
 
 // Stand-in for the reference face. Swap here (next/font/google, or next/font/local with files in public/fonts/).
 const text = IM_Fell_English({ weight: '400', subsets: ['latin'], variable: '--f-text' });
@@ -15,7 +16,8 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title: site.title, description: site.description },
 };
 // Discord colours the embed's side bar with theme-color: Pantone 7592 C.
-export const viewport = { themeColor: '#8b453a' };
+// The page does not zoom (NoPageZoom covers iOS, which ignores the tag); the pictures have their own zoom.
+export const viewport = { themeColor: '#8b453a', width: 'device-width', initialScale: 1, maximumScale: 1, userScalable: false };
 
 export default function RootLayout({ children }) {
   return (
@@ -27,7 +29,7 @@ export default function RootLayout({ children }) {
           + "history.scrollRestoration='manual';var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];"
           + "if(n&&n.type==='reload'){if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)}" }} />
       </head>
-      <body>{children}</body>
+      <body><NoPageZoom />{children}</body>
     </html>
   );
 }

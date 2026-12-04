@@ -141,3 +141,25 @@ img { display: block; max-width: 100%; height: auto; }
   .js [data-reveal] > * { opacity: 1; transform: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* The page itself never zooms: no pinch, no double-tap (components/NoPageZoom.jsx does the rest). Panning is untouched. */
+html { touch-action: pan-x pan-y; }
+
+/* The larger view (components/Lightbox.jsx): the picture travels from its place on the page to the middle of the screen. */
+img.zoom { cursor: zoom-in; }
+.lb { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; }
+.lb[hidden] { display: none; }
+.lb-back { position: absolute; inset: 0; background: color-mix(in srgb, var(--ink) 94%, transparent); cursor: zoom-out; }
+.lb-fig { position: relative; margin: 0; pointer-events: none; }
+.lb-frame { --ar: 1; width: min(92vw, calc((100svh - 130px) * var(--ar))); aspect-ratio: var(--ar); overflow: hidden; transform-origin: 0 0; pointer-events: auto; cursor: default; will-change: transform; }
+.lb-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lb-close, .lb-step { position: absolute; background: none; border: 0; cursor: pointer; font: inherit; font-size: var(--step-body); letter-spacing: 0.04em; color: var(--paper); opacity: 0.85; }
+.lb-close:hover, .lb-step:hover { opacity: 1; }
+.lb-close:focus-visible, .lb-step:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.lb-close { top: 18px; right: 24px; padding: 10px 4px; }
+.lb-step { top: 50%; transform: translateY(-50%); padding: 14px 6px; }
+.lb-step[hidden] { display: none; }
+.lb-prev { left: 24px; }
+.lb-next { right: 24px; }
+@media (max-width: 760px) { .lb-step { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); transform: none; padding: 14px 10px; } }
+@media (prefers-reduced-motion: reduce) { .lb-frame, .lb-img { will-change: auto; } }

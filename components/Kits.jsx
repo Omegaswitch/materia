@@ -10,7 +10,7 @@ export default function Kits() {
   const [base, ...rest] = shown;
   const Kit = ({ kit }) => (
     <figure className={s.kit}>
-      {kit.src ? <img src={kit.src} alt={kit.alt} loading="lazy" decoding="async" /> : <Board rows={kitRows(kit)} label={`${kit.alt}, drawn`} />}
+      {kit.src ? <img src={kit.src} alt={kit.alt} loading="lazy" decoding="async" className="zoom" tabIndex={0} role="button" aria-label={`View larger: ${kit.alt}`} /> : <Board rows={kitRows(kit)} label={`${kit.alt}, drawn`} />}
       <Grow as="figcaption" className={s.name} delay={300} p={0}>{kit.name}</Grow>
     </figure>
   );
